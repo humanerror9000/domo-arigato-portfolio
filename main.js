@@ -20,7 +20,7 @@ language.onclick=()=>{
   headline.innerHTML=english?'Less<br>noise.':'Menos<br>ruido.';
   secondLine.textContent=english?'More intention.':'Más intención.';
   hint.innerHTML=(english?'Scroll to explore':'Desliza para explorar')+' <span>↓</span>';
-  watchHero.innerHTML=english?'Watch El Camino <span>↗</span>':'Ver El Camino <span>↗</span>';
+  watchHero.innerHTML=english?'Watch Habitat <span>↗</span>':'Ver Habitat <span>↗</span>';
   document.querySelector('#close-film').textContent=english?'← Back':'← Volver';
   document.querySelector('#film-youtube-link').textContent=english?'Watch on YouTube ↗':'Ver en YouTube ↗';
   document.querySelector('#footer-heading').textContent=english?"Let's talk.":'Hablemos.';
@@ -33,7 +33,7 @@ language.onclick=()=>{
 function playFilm(makingOf=false){
   const overlay=document.querySelector('#film-overlay');
   if(!overlay.hidden)return;
-  const selected=window.selectedPortfolioWork||{title:'El Camino',id:'3KKLrafJkb4'};
+  const selected=window.selectedPortfolioWork||{title:'Habitat',id:'duFL4y4g6xU'};
   if(!makingOf&&selected.link){window.open(selected.link,'_blank','noopener,noreferrer');return;}
   if(makingOf&&!selected.makingOf)return;
   const video=makingOf?selected.makingOf:selected;
