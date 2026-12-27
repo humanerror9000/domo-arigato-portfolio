@@ -40,12 +40,12 @@ function playFilm(makingOf=false){
   previousFilmFocus=document.activeElement;
   const iframe=document.createElement('iframe');
   iframe.title=makingOf?`${selected.title} — ${english?'Making of':'Cómo se hizo'}`:selected.title;
-  iframe.src=`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
+  iframe.src=`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1${video.start?`&start=${video.start}`:''}`;
   iframe.referrerPolicy='strict-origin-when-cross-origin';
   iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.allowFullscreen=true;
   document.querySelector('#player-layer').append(iframe);
-  overlay.classList.toggle('is-portrait',makingOf);
+  overlay.classList.toggle('is-portrait',makingOf&&!video.landscape);
   const youtubeFallback=document.querySelector('#film-youtube-link');
   youtubeFallback.hidden=!makingOf;
   if(makingOf)youtubeFallback.href=video.link;
