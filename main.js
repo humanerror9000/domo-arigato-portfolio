@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const stage=document.querySelector('#stage');
 const loading=document.querySelector('#loading');
@@ -109,7 +110,7 @@ async function start(){
   const scene=new THREE.Scene();
   scene.background=new THREE.Color('#02090b');
   scene.fog=new THREE.FogExp2('#06191c',0.087);
-  const gltf=await new GLTFLoader().loadAsync('./workshop.glb',event=>{if(event.total)progress.textContent=Math.round(event.loaded/event.total*100)+'%'});
+  const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./workshop.glb?v=compressed-20261227',event=>{if(event.total)progress.textContent=Math.round(event.loaded/event.total*100)+'%'});
   scene.add(gltf.scene);
   // Old paint-loss meshes were left over the new imported wall textures.
   gltf.scene.traverse(o=>{if(/^(Localized.paint.loss|Paint.edge.flake)/i.test(o.name))o.visible=false});

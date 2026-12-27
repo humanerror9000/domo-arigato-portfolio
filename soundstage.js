@@ -108,7 +108,7 @@ function titleState(t){
     mobileLogo.children[2].style.opacity=String(1-split);
   }
   if(reduced||section.classList.contains('soundstage-static')){
-    const sources=['Video_Shot_1.5.mp4','Animation.png','Music_Zia 5.PNG','3D_cube_lamp_displacement_0139.png'];
+    const sources=['Video_Shot_1.5-web.mp4','Animation.webp','Music_Zia_5.webp','3D_cube_lamp_displacement_0139.webp'];
     const newIdx=idx<0?4:idx;
     if(fallback.dataset.beat!==String(newIdx)){
       fallback.dataset.beat=String(newIdx);
@@ -168,7 +168,7 @@ function update(){
     const rect=section.getBoundingClientRect();
     const active=p<.2&&rect.top<innerHeight&&rect.bottom>0;
     mobileVideo.classList.toggle('is-visible',active);
-    if(active){if(!mobileVideo.src)mobileVideo.src=asset+'Video_Shot_1.5.mp4';mobileVideo.play().catch(()=>{})}
+    if(active){if(!mobileVideo.src)mobileVideo.src=asset+'Video_Shot_1.5-web.mp4';mobileVideo.play().catch(()=>{})}
     else mobileVideo.pause();
   }
   if(video){
@@ -332,14 +332,14 @@ async function init(){
   const loader=new THREE.TextureLoader();
   const scrims=[
     {x:4.35,y:3.15,z:-1,w:5.18,h:3.35,video:true},
-    {x:-3,y:3.15,z:-10,w:4.74,h:3.21,file:'Animation.png'},
-    {x:3,y:3.15,z:-19,w:4.74,h:3.21,file:'Music_Zia 5.PNG'},
-    {x:-3.05,y:3.15,z:-28,w:4.34,h:3.01,file:'3D_cube_lamp_displacement_0139.png'}
+    {x:-3,y:3.15,z:-10,w:4.74,h:3.21,file:'Animation.webp'},
+    {x:3,y:3.15,z:-19,w:4.74,h:3.21,file:'Music_Zia_5.webp'},
+    {x:-3.05,y:3.15,z:-28,w:4.34,h:3.01,file:'3D_cube_lamp_displacement_0139.webp'}
   ];
   for(const scrim of scrims){
     let texture;
     if(scrim.video){
-      video=document.createElement('video');video.src=asset+'Video_Shot_1.5.mp4';video.muted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
+      video=document.createElement('video');video.src=asset+'Video_Shot_1.5-web.mp4';video.muted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
       texture=new THREE.VideoTexture(video);texture.colorSpace=THREE.SRGBColorSpace;
     }else{
       texture=loader.load(asset+scrim.file);
